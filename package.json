@@ -1,0 +1,5 @@
+{
+  "name": "kubeguard-browser-playground",
+  "private": true,
+  "type": "module"
+}

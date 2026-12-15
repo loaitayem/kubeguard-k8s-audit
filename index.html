@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Audit Kubernetes YAML and RBAC in your browser. Inspect findings, preview a hardening diff and export an audit report.">
+  <title>KubeGuard | Kubernetes YAML &amp; RBAC Playground</title>
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell masthead">
+      <a href="https://github.com/loaitayem/kubeguard-k8s-audit" rel="noopener noreferrer">KubeGuard on GitHub ↗</a>
+      <h1>KubeGuard <span>Playground</span></h1>
+      <p>Audit Kubernetes YAML and RBAC before it reaches a cluster.</p>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="privacy" aria-labelledby="privacy-heading">
+      <div>
+        <h2 id="privacy-heading">Your manifests stay in this tab</h2>
+        <p>The page loads its assets from this site. The audit runs in memory, with no uploads or analytics.</p>
+      </div>
+      <div>
+        <button id="verify-egress" type="button">Verify Zero Network Egress</button>
+        <p id="egress-status" role="status"></p>
+      </div>
+    </section>
+
+    <noscript><p>Enable JavaScript to run the audit locally.</p></noscript>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="manifest-heading">
+        <h2 id="manifest-heading">Manifest</h2>
+        <div class="control">
+          <label for="preset">Load a preset</label>
+          <select id="preset"><option value="">Custom YAML</option></select>
+        </div>
+        <p class="help" id="preset-description"></p>
+        <label for="source">Kubernetes YAML</label>
+        <textarea id="source" rows="19" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-describedby="input-help"></textarea>
+        <p class="help" id="input-help">Paste YAML, drop a file here, or open one below. Separate documents with <code>---</code>.</p>
+        <label for="manifest-file">Open a local file</label>
+        <input id="manifest-file" type="file" accept=".yaml,.yml,text/yaml,application/yaml,text/plain">
+        <p class="help" id="file-status" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="audit-heading">
+        <h2 id="audit-heading">Posture audit</h2>
+        <div class="metrics">
+          <div><strong id="score">—</strong><span>Score / 100</span></div>
+          <div><strong id="grade" class="grade">—</strong><span>Grade</span></div>
+          <div><strong id="count">—</strong><span>Findings</span></div>
+        </div>
+        <p class="help" id="audit-status" role="status"></p>
+        <div class="filters">
+          <div class="control"><label for="severity">Severity</label><select id="severity"><option value="">All severities</option></select></div>
+          <div class="control"><label for="rule">Rule</label><select id="rule"><option value="">All rules</option></select></div>
+          <div class="control"><label for="search">Search findings</label><input id="search" type="search" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Audit findings" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col">Doc / line</th><th scope="col">Finding and remediation</th></tr></thead>
+            <tbody id="findings"></tbody>
+          </table>
+        </div>
+        <p class="help" id="filter-status"></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="diff-heading">
+      <h2 id="diff-heading">Hardening diff</h2>
+      <p class="help">Review suggested additions before applying them. Check whether the workload needs a writable filesystem or service-account access.</p>
+      <pre id="diff" aria-label="Unified diff preview" tabindex="0"></pre>
+      <div class="exports">
+        <button id="sarif" type="button" disabled>Download SARIF 2.1.0</button>
+        <button id="csv" type="button" disabled>Download CSV</button>
+        <button id="markdown" type="button" disabled>Download Markdown</button>
+      </div>
+      <p class="help">Findings and reports omit manifest values. The diff shows only suggested additions.</p>
+      <p class="help" id="export-status" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="plans-heading">
+      <h2 id="plans-heading">KubeGuard for VS Code</h2>
+      <p><strong>Free</strong> includes 16 audit rules for workloads, networking and RBAC.</p>
+      <p><strong>Pro · $19 one-time</strong> adds a posture score, hardening diff preview and report exports. Pro checkout is opening soon.</p>
+    </section>
+  </main>
+  <footer class="shell">Built with AI assistance. This static audit covers the bundled KubeGuard rules. Cluster-wide compliance requires a separate review.</footer>
+</body>
+</html>
