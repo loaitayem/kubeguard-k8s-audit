@@ -1,0 +1,112 @@
+{
+  "name": "kubeguard-k8s-audit",
+  "displayName": "KubeGuard \u2014 Kubernetes & RBAC Security Auditor",
+  "description": "Audit Kubernetes manifests for security, reliability and RBAC risks directly in VS Code.",
+  "version": "1.0.0",
+  "publisher": "loaitayem",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./src/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "kubernetes",
+    "yaml",
+    "rbac",
+    "security",
+    "linter"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#162947",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onLanguage:yaml"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "kubeguard.auditActive",
+        "title": "KubeGuard: Audit Active Manifest"
+      },
+      {
+        "command": "kubeguard.previewFixDiff",
+        "title": "KubeGuard: Preview Hardening Diff (Pro)"
+      },
+      {
+        "command": "kubeguard.exportReport",
+        "title": "KubeGuard: Export Audit Report (Pro)"
+      },
+      {
+        "command": "kubeguard.enterLicense",
+        "title": "KubeGuard: Enter Pro License Key"
+      },
+      {
+        "command": "kubeguard.clearLicense",
+        "title": "KubeGuard: Clear Pro License Key"
+      },
+      {
+        "command": "kubeguard.openCheckout",
+        "title": "KubeGuard: Open Pro Checkout ($19)"
+      }
+    ],
+    "configuration": {
+      "title": "KubeGuard",
+      "properties": {
+        "kubeguard.autoAudit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Audit Kubernetes manifests as you edit YAML."
+        },
+        "kubeguard.ignoreRules": {
+          "type": "array",
+          "default": [],
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "KG-001",
+              "KG-002",
+              "KG-003",
+              "KG-004",
+              "KG-005",
+              "KG-006",
+              "KG-007",
+              "KG-008",
+              "KG-009",
+              "KG-010",
+              "KG-011",
+              "KG-012",
+              "KG-013",
+              "KG-014",
+              "KG-015"
+            ]
+          },
+          "description": "Rule IDs to suppress. Invalid manifest diagnostics are always shown."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loaitayem/kubeguard-k8s-audit.git"
+  },
+  "homepage": "https://loaitayem.github.io/kubeguard-k8s-audit/",
+  "bugs": {
+    "url": "https://github.com/loaitayem/kubeguard-k8s-audit/issues"
+  }
+}
