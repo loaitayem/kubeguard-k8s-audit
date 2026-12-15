@@ -27,3 +27,7 @@ Audit standalone Pods, Deployments, StatefulSets, DaemonSets, Jobs, CronJobs, Re
 The parser covers plain Kubernetes YAML manifests with multi-document streams, mappings, sequences, flow collections, quoted values and folded or literal block scalars. Render Helm or other templating syntax before auditing. Anchors, aliases, explicit tags and some less common YAML syntax produce a parser diagnostic. The audit checks manifest patterns and selected structural fields, with separate Kubernetes schema and admission validation needed for cluster policy enforcement.
 
 MIT licensed. Development and testing were AI-assisted.
+
+## Scan a whole repository
+
+This check is one of the six engines in GuardSuite: EnvGuard, SpecGuard, ActionGuard, DockerGuard, SQLGuard and KubeGuard, run together offline over a repository with CI gates and HTML, SARIF, CSV and JSON reports. Try the free in-browser playground at https://loaitayem.github.io/guardsuite-cli/ or get the Pro command line tool ($29, one-time) at https://loaitayem.itch.io/guardsuite-cli.
