@@ -1,6 +1,6 @@
 {
   "name": "kubeguard-k8s-audit",
-  "displayName": "KubeGuard \u2014 Kubernetes & RBAC Security Auditor",
+  "displayName": "ManifestLantern \u2014 Kubernetes & RBAC Security Auditor",
   "description": "Audit Kubernetes manifests for security, reliability and RBAC risks directly in VS Code.",
   "version": "1.0.0",
   "publisher": "loaitayem",
@@ -41,31 +41,31 @@
     "commands": [
       {
         "command": "kubeguard.auditActive",
-        "title": "KubeGuard: Audit Active Manifest"
+        "title": "ManifestLantern: Audit Active Manifest"
       },
       {
         "command": "kubeguard.previewFixDiff",
-        "title": "KubeGuard: Preview Hardening Diff (Pro)"
+        "title": "ManifestLantern: Preview Hardening Diff (Pro)"
       },
       {
         "command": "kubeguard.exportReport",
-        "title": "KubeGuard: Export Audit Report (Pro)"
+        "title": "ManifestLantern: Export Audit Report (Pro)"
       },
       {
         "command": "kubeguard.enterLicense",
-        "title": "KubeGuard: Enter Pro License Key"
+        "title": "ManifestLantern: Enter Pro License Key"
       },
       {
         "command": "kubeguard.clearLicense",
-        "title": "KubeGuard: Clear Pro License Key"
+        "title": "ManifestLantern: Clear Pro License Key"
       },
       {
         "command": "kubeguard.openCheckout",
-        "title": "KubeGuard: Open Pro Checkout ($19)"
+        "title": "ManifestLantern: Open Pro Checkout ($19)"
       }
     ],
     "configuration": {
-      "title": "KubeGuard",
+      "title": "ManifestLantern",
       "properties": {
         "kubeguard.autoAudit": {
           "type": "boolean",

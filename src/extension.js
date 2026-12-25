@@ -32,7 +32,7 @@ function activate(context, api = require('vscode'), makeClient = (options) => ne
       const diagnostic = new Diagnostic(new Range(index, line.firstNonWhitespaceCharacterIndex, index, line.text.length),
         finding.message, severity[finding.severity]);
       diagnostic.code = finding.ruleId;
-      diagnostic.source = 'KubeGuard';
+      diagnostic.source = 'ManifestLantern';
       return diagnostic;
     }));
   }
@@ -91,27 +91,27 @@ function activate(context, api = require('vscode'), makeClient = (options) => ne
   function register(name, handler) {
     context.subscriptions.push(commands.registerCommand('kubeguard.' + name, async () => {
       try { return await handler(); }
-      catch { return window.showErrorMessage('KubeGuard could not complete the command.'); }
+      catch { return window.showErrorMessage('ManifestLantern could not complete the command.'); }
     }));
   }
 
   function currentYaml() {
     const doc = window.activeTextEditor?.document;
     if (isYaml(doc)) return doc;
-    window.showInformationMessage('Open a Kubernetes YAML manifest to use KubeGuard.');
+    window.showInformationMessage('Open a Kubernetes YAML manifest to use ManifestLantern.');
     return undefined;
   }
 
   async function authorize(feature) {
     if (!configured) {
-      window.showInformationMessage('KubeGuard Pro license validation is unconfigured in this build.');
+      window.showInformationMessage('ManifestLantern Pro license validation is unconfigured in this build.');
       return false;
     }
     return licenseAction(async () => {
       const key = await store.get(secrets.key);
       const state = key ? await (await client()).ensureFresh(key) : undefined;
       if (checkFeatureAccess(feature, state).allowed) return true;
-      window.showInformationMessage('This command requires an active KubeGuard Pro license.');
+      window.showInformationMessage('This command requires an active ManifestLantern Pro license.');
       return false;
     });
   }
@@ -127,7 +127,7 @@ function activate(context, api = require('vscode'), makeClient = (options) => ne
     const result = check(doc, doc.getText());
     display(doc, result);
     if (!result.resourceCount && !result.syntaxErrors) return window.showInformationMessage('No Kubernetes resources found.');
-    return window.showInformationMessage('KubeGuard score ' + result.score + '/100 (' + result.grade + ')' +
+    return window.showInformationMessage('ManifestLantern score ' + result.score + '/100 (' + result.grade + ')' +
       ' · ' + result.findings.length + ' findings · ' + result.syntaxErrors + ' invalid YAML or structure');
   });
 
@@ -144,19 +144,19 @@ function activate(context, api = require('vscode'), makeClient = (options) => ne
   register('exportReport', async () => {
     const doc = currentYaml();
     if (!doc || !await authorize('exportReport')) return;
-    const format = await window.showQuickPick(reportTypes, { placeHolder: 'Select a KubeGuard report format' });
+    const format = await window.showQuickPick(reportTypes, { placeHolder: 'Select a ManifestLantern report format' });
     if (format) return present(format.language, format.render(check(doc, doc.getText())));
   });
 
   register('enterLicense', async () => {
-    if (!configured) return window.showInformationMessage('KubeGuard Pro license validation is unconfigured in this build.');
-    const key = await window.showInputBox({ title: 'KubeGuard Pro license key', password: true, ignoreFocusOut: true });
+    if (!configured) return window.showInformationMessage('ManifestLantern Pro license validation is unconfigured in this build.');
+    const key = await window.showInputBox({ title: 'ManifestLantern Pro license key', password: true, ignoreFocusOut: true });
     if (!key?.trim()) return;
     return licenseAction(async () => {
       const state = await (await client()).validate(key);
-      if (!checkFeatureAccess('exportReport', state).allowed) return window.showInformationMessage('KubeGuard could not activate this license.');
+      if (!checkFeatureAccess('exportReport', state).allowed) return window.showInformationMessage('ManifestLantern could not activate this license.');
       await store.store(secrets.key, key.trim());
-      return window.showInformationMessage('KubeGuard Pro is active.');
+      return window.showInformationMessage('ManifestLantern Pro is active.');
     });
   });
 
@@ -166,12 +166,12 @@ function activate(context, api = require('vscode'), makeClient = (options) => ne
     await store.delete(secrets.record);
     await store.delete(secrets.mac);
     clientPromise = undefined;
-    return window.showInformationMessage('KubeGuard Pro license cleared.');
+    return window.showInformationMessage('ManifestLantern Pro license cleared.');
   }));
 
   register('openCheckout', () => {
     if (!configured || DEFAULT_CHECKOUT_URL.includes('PLACEHOLDER')) {
-      return window.showInformationMessage('KubeGuard Pro checkout is unconfigured in this build.');
+      return window.showInformationMessage('ManifestLantern Pro checkout is unconfigured in this build.');
     }
     return api.env.openExternal(api.Uri.parse(DEFAULT_CHECKOUT_URL));
   });

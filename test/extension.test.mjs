@@ -83,7 +83,7 @@ test('extension command produces line-specific Problems and free score without t
   const secret = reported.find((d) => d.code === 'KG-013');
   assert.equal(secret.range.startLine, 8);
   assert.equal(JSON.stringify(reported).includes(token), false);
-  assert.match(app.information[0], /^KubeGuard score \d+\/100/);
+  assert.match(app.information[0], /^ManifestLantern score \d+\/100/);
   assert.deepEqual(app.submitted, []);
   assert.equal(app.storage.size, 0);
   app.dispose();
