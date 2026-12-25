@@ -81,7 +81,7 @@ spec:
   {
     id: 'cronjob',
     label: 'CronJob Missing Limits/Probes',
-    summary: 'The CronJob container lacks resource limits. The companion long-running Deployment lacks probes. KubeGuard checks probes only on long-running workloads.',
+    summary: 'The CronJob container lacks resource limits. The companion long-running Deployment lacks probes. ManifestLantern checks probes only on long-running workloads.',
     yaml: `apiVersion: batch/v1
 kind: CronJob
 metadata:

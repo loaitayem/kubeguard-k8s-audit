@@ -774,7 +774,7 @@ function exportSarif(result) {
     version: '2.1.0',
     runs: [{
       tool: { driver: {
-        name: 'KubeGuard',
+        name: 'ManifestLantern',
         version: '1.0.0',
         rules: rules.map(({ id, title, help, severity }) => ({
           id, name: title,
@@ -823,7 +823,7 @@ function markdownCell(value) {
 }
 
 function exportMarkdown(result) {
-  const lines = ['# KubeGuard audit', '', '| Rule | Severity | Document | Line | Finding | Remediation |', '| --- | --- | --- | --- | --- | --- |'];
+  const lines = ['# ManifestLantern audit', '', '| Rule | Severity | Document | Line | Finding | Remediation |', '| --- | --- | --- | --- | --- | --- |'];
   for (const { id, severity, document, line, title, help } of rows(result)) {
     lines.push('| ' + [id, severity, document, line, title, help].map(markdownCell).join(' | ') + ' |');
   }
