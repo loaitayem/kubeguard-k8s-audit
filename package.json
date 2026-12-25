@@ -4,7 +4,7 @@
   "description": "Audit Kubernetes manifests for security, reliability and RBAC risks directly in VS Code.",
   "version": "1.0.0",
   "publisher": "loaitayem",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "vscode": "^1.95.0"
   },

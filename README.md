@@ -28,7 +28,7 @@ Audit standalone Pods, Deployments, StatefulSets, DaemonSets, Jobs, CronJobs, Re
 
 The parser covers plain Kubernetes YAML manifests with multi-document streams, mappings, sequences, flow collections, quoted values and folded or literal block scalars. Render Helm or other templating syntax before auditing. Anchors, aliases, explicit tags and some less common YAML syntax produce a parser diagnostic. The audit checks manifest patterns and selected structural fields, with separate Kubernetes schema and admission validation needed for cluster policy enforcement.
 
-MIT licensed. Development and testing were AI-assisted.
+Free to use, not to resell: see `LICENSE`. Development and testing were AI-assisted.
 
 ## Scan a whole repository
 
