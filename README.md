@@ -8,7 +8,7 @@ The page loads local assets from its host. The audit and downloads run in browse
 
 The 16-rule audit follows the VS Code extension's supported YAML subset. ManifestLantern's score covers these rules and honors the extension's suppression directives. Review suggestions for workload compatibility before applying them. The hardened sample illustrates CIS-aligned settings. A full CIS benchmark requires cluster verification.
 
-The extension's Free tier includes the audit rules. Pro ($19 one-time) adds score, hardening preview and exports. Pro checkout is opening soon. Built with AI assistance. MIT licensed.
+The extension's Free tier includes the audit rules. Pro ($19 one-time) adds score, hardening preview and exports. Pro checkout is opening soon. Built with AI assistance. Free to use, not to resell: see `LICENSE`.
 
 ## Local verification
 
