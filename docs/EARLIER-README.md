@@ -5,7 +5,7 @@
 > ManifestLantern was called KubeGuard until December 2026. The checks are the same. The version in the VS Code store still has the old name. Settings, command ids and ignore comments still use the word `kubeguard`, so you do not need to change anything. ManifestLantern is our own tool. It is not made or endorsed by the Linux Foundation.
 
 > **Interactive Browser Playground (zero egress):** https://loaitayem.github.io/kubeguard-k8s-audit/
-> **Free launch edition (v1.0.0):** Every free-tier Kubernetes & RBAC check (KG-000 through KG-015) runs 100% offline. Pro license checkout is opening soon — see this repository for release updates.
+> **Free launch edition (v1.0.0):** Every free-tier Kubernetes & RBAC check (KG-000 through KG-015) runs 100% offline.
 
 
 ManifestLantern audits Kubernetes YAML for security, reliability, RBAC and exposure risks. The free audit runs locally in VS Code with no npm dependencies, cluster access or telemetry.
@@ -36,4 +36,4 @@ Free to use, not to resell: see `LICENSE`. Development and testing were AI-assis
 
 This check is one of the six engines in GuardSuite: EnvGuard, SpecGuard, ActionGuard, DockerGuard, SQLGuard and KubeGuard, run together offline over a repository with CI gates and HTML, SARIF, CSV and JSON reports. Try the free in-browser playground at https://loaitayem.github.io/guardsuite-cli/
 
-© 2026 FABROQ LLC. Terms of use: see [LICENSE](LICENSE).
+© 2026 FABROQ LLC. Terms of use: see [LICENSE](../LICENSE).
